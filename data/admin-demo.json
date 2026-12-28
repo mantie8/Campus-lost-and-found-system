@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "id": "C-101",
+      "itemId": "0002",
+      "studentName": "Kwame Boateng",
+      "studentId": "2026-0418",
+      "status": "review",
+      "question": "Lock screen wallpaper?",
+      "expectedAnswer": "Golden retriever puppy",
+      "claimantAnswer": "Golden retriever dog",
+      "submittedAt": "2026-11-03"
+    },
+    {
+      "id": "C-102",
+      "itemId": "0001",
+      "studentName": "Efua Owusu",
+      "studentId": "2026-0192",
+      "status": "pickup",
+      "question": "What colour is the inside lining?",
+      "expectedAnswer": "Deep red",
+      "claimantAnswer": "Deep red",
+      "submittedAt": "2026-11-03"
+    },
+    {
+      "id": "C-103",
+      "itemId": "0005",
+      "studentName": "Kojo Mensah",
+      "studentId": "2026-0831",
+      "status": "review",
+      "question": "Sticker on the base?",
+      "expectedAnswer": "Green mountain crest",
+      "claimantAnswer": "Green mountain sticker",
+      "submittedAt": "2026-11-03"
+    }
+  ],
+  "posts": [
+    {
+      "id": "P-007",
+      "itemId": "0005",
+      "title": "Blue water bottle (new post)",
+      "location": "Science Lab 3",
+      "submittedBy": "Kofi Annan",
+      "status": "pending"
+    },
+    {
+      "id": "P-008",
+      "itemId": "0003",
+      "title": "Silver headphones (new post)",
+      "location": "Engineering Block",
+      "submittedBy": "Ama Mensah",
+      "status": "pending"
+    },
+    {
+      "id": "P-009",
+      "itemId": "0006",
+      "title": "Student ID card (new post)",
+      "location": "Main Library",
+      "submittedBy": "Nana Asare",
+      "status": "pending"
+    }
+  ],
+  "returnedCount": 12
+}
