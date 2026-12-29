@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "id": "0001",
+      "title": "Midnight blue backpack",
+      "status": "found",
+      "category": "Bags",
+      "location": "Main Library",
+      "locationDetail": "2nd floor",
+      "date": "2026-11-03",
+      "description": "Canvas daypack with brass zippers and a small front pocket.",
+      "icon": "bag"
+    },
+    {
+      "id": "0002",
+      "title": "Black smartphone",
+      "status": "found",
+      "category": "Electronics",
+      "location": "Student Center",
+      "locationDetail": "Near the cafe tables",
+      "date": "2026-11-02",
+      "description": "Matte black smartphone in a clear bumper case, handed in at reception after being left near the Student Center cafe tables.",
+      "icon": "phone",
+      "verificationQuestion": "What is the lock screen wallpaper on the phone?"
+    },
+    {
+      "id": "0003",
+      "title": "Silver headphones",
+      "status": "lost",
+      "category": "Electronics",
+      "location": "Engineering Block",
+      "locationDetail": "Lecture Room B2",
+      "date": "2026-11-02",
+      "description": "Over-ear wireless headphones last seen in Lecture Room B2.",
+      "icon": "headphones"
+    },
+    {
+      "id": "0004",
+      "title": "Canvas tote",
+      "status": "claimed",
+      "category": "Bags",
+      "location": "Arts Courtyard",
+      "locationDetail": "Near the courtyard benches",
+      "date": "2026-11-01",
+      "description": "Natural cotton tote containing a sketchbook and charcoal pencils.",
+      "icon": "bag"
+    },
+    {
+      "id": "0005",
+      "title": "Blue water bottle",
+      "status": "found",
+      "category": "Accessories",
+      "location": "Science Lab 3",
+      "locationDetail": "Outside the lab",
+      "date": "2026-10-31",
+      "description": "Insulated steel flask with a matte navy finish and loop cap.",
+      "icon": "bottle"
+    },
+    {
+      "id": "0006",
+      "title": "Student ID card",
+      "status": "lost",
+      "category": "ID & Cards",
+      "location": "Main Library",
+      "locationDetail": "Ground floor printers",
+      "date": "2026-10-30",
+      "description": "Dropped near the ground-floor printers in a green lanyard holder.",
+      "icon": "id"
+    }
+  ],
+  "returnedCount": 12
+}
