@@ -45,19 +45,42 @@
     },
     {
       "id": "P-008",
-      "itemId": "0003",
-      "title": "Silver headphones (new post)",
-      "location": "Engineering Block",
+      "itemId": "0008",
+      "title": "Silver Casio watch",
+      "location": "Main Library",
       "submittedBy": "Ama Mensah",
-      "status": "pending"
+      "status": "pending",
+      "draft": {
+        "id": "0008",
+        "title": "Silver Casio watch",
+        "status": "found",
+        "category": "Accessories",
+        "location": "Main Library",
+        "locationDetail": "2nd floor",
+        "date": "2026-11-03",
+        "description": "Silver digital watch with a metal strap, found on a study desk.",
+        "icon": "list",
+        "verificationQuestion": "What is engraved on the back of the watch?"
+      }
     },
     {
       "id": "P-009",
-      "itemId": "0006",
-      "title": "Student ID card (new post)",
-      "location": "Main Library",
+      "itemId": "0007",
+      "title": "Grey umbrella",
+      "location": "Student Center",
       "submittedBy": "Nana Asare",
-      "status": "pending"
+      "status": "pending",
+      "draft": {
+        "id": "0007",
+        "title": "Grey umbrella",
+        "status": "found",
+        "category": "Accessories",
+        "location": "Student Center",
+        "date": "2026-11-02",
+        "description": "Compact grey folding umbrella left by the entrance.",
+        "icon": "list",
+        "verificationQuestion": "What colour is the umbrella's strap?"
+      }
     }
   ],
   "returnedCount": 12
