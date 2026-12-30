@@ -41,7 +41,9 @@
       "title": "Blue water bottle (new post)",
       "location": "Science Lab 3",
       "submittedBy": "Kofi Annan",
-      "status": "pending"
+      "status": "pending",
+      "question": "What sticker is on the base?",
+      "expectedAnswer": "Green mountain crest"
     },
     {
       "id": "P-008",
@@ -61,7 +63,8 @@
         "description": "Silver digital watch with a metal strap, found on a study desk.",
         "icon": "list",
         "verificationQuestion": "What is engraved on the back of the watch?"
-      }
+      },
+      "expectedAnswer": "Happy 18th, Kofi"
     },
     {
       "id": "P-009",
@@ -80,7 +83,8 @@
         "description": "Compact grey folding umbrella left by the entrance.",
         "icon": "list",
         "verificationQuestion": "What colour is the umbrella's strap?"
-      }
+      },
+      "expectedAnswer": "Black"
     }
   ],
   "returnedCount": 12

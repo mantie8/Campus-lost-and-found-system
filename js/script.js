@@ -84,6 +84,9 @@
   }
 
   function saveSession(user) {
+    // Claims shown as "sent for review" belong to the signed-in person: forget them on
+    // logout, session expiry, or when a different account signs in.
+    if (!user || user.email !== state.user?.email) state.submittedClaims.clear();
     state.user = user;
     try {
       if (user) window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
@@ -961,6 +964,9 @@
     app.innerHTML = '<div class="loading-state">Loading admin dashboard…</div>';
     try {
       state.admin = await api.getAdminDashboard();
+      // The person may have navigated away while the dashboard was loading.
+      const route = getRoute();
+      if (route.name !== "admin" || route.view) return;
       const { summary, claims, posts } = state.admin;
       const activeClaims = claims.filter((claim) => claim.status === "review" || claim.status === "pickup");
       const pendingPosts = posts.filter((post) => post.status === "pending");
@@ -1014,19 +1020,47 @@
 
   function postQueueCard(post) {
     const status = post.status || "pending";
-    const item = post.item || {};
+    // Demo posts carry the full report in `draft`; API posts may send the fields directly.
+    const details = { ...(post.item || {}), ...(post.draft || {}), ...post };
+    const photo = safePhotoUrl(details.photo);
+    const location = [details.location || "Campus", details.locationDetail].filter(Boolean).join(", ");
+    const question = details.verificationQuestion || details.question;
     const actions = status === "pending"
       ? `<button class="button" type="button" data-action="approve-post" data-id="${escapeHTML(post.id)}">Approve post</button><button class="button-quiet" type="button" data-action="delete-post" data-id="${escapeHTML(post.id)}">Delete</button>`
       : "";
-    return `<article class="queue-card">
-      <div class="queue-ident">
-        <div class="queue-kicker">${escapeHTML(post.id)}${statusBadge(status, statusLabel(status))}</div>
-        <h3>${escapeHTML(post.title || item.title || "New item post")}</h3>
-        <p>${escapeHTML(post.location || item.location || "Campus")} · posted by ${escapeHTML(post.submittedBy || "Student")}</p>
+    return `<article class="queue-card post-card">
+      <div class="queue-ident post-ident">
+        <div class="post-thumb">${photo
+          ? `<img src="${escapeHTML(photo)}" alt="Photo of ${escapeHTML(details.title || "the item")}">`
+          : `${icon("camera")}<span>No photo</span>`}</div>
+        <div>
+          <div class="queue-kicker">${escapeHTML(post.id)}${statusBadge(status, statusLabel(status))}</div>
+          <h3>${escapeHTML(details.title || "New item post")}</h3>
+          <p>${escapeHTML(location)}${details.date ? ` · found ${dateLabel(details.date)}` : ""} · posted by ${escapeHTML(post.submittedBy || "Student")}</p>
+        </div>
       </div>
-      <div></div>
+      <div class="answer-comparison">
+        <div><strong>Description:</strong> ${escapeHTML(details.description || "None given")}</div>
+        <div><strong>Question:</strong> ${escapeHTML(question || "None given")}</div>
+        <div><strong>Expected answer:</strong> ${escapeHTML(details.expectedAnswer || "None given")}</div>
+      </div>
       <div class="queue-actions">${actions}</div>
     </article>`;
+  }
+
+  // Two-step confirm for destructive buttons: the first click arms the button, the second acts.
+  // Returns true when this click only armed it.
+  function armForConfirm(button, idleLabel, armedLabel) {
+    if (button.dataset.armed === "true") return false;
+    button.dataset.armed = "true";
+    button.textContent = armedLabel;
+    window.setTimeout(() => {
+      if (button.isConnected && button.dataset.armed === "true") {
+        button.dataset.armed = "false";
+        button.textContent = idleLabel;
+      }
+    }, 4000);
+    return true;
   }
 
   async function handleAppClick(event) {
@@ -1101,18 +1135,7 @@
 
     const id = target.dataset.id;
     if (action === "remove-item") {
-      // Two-step confirm: the first click arms the button, the second removes.
-      if (target.dataset.armed !== "true") {
-        target.dataset.armed = "true";
-        target.textContent = "Click again to remove";
-        window.setTimeout(() => {
-          if (target.isConnected && target.dataset.armed === "true") {
-            target.dataset.armed = "false";
-            target.textContent = "Remove";
-          }
-        }, 4000);
-        return;
-      }
+      if (armForConfirm(target, "Remove", "Click again to remove")) return;
       target.disabled = true;
       try {
         await api.removeItem(id);
@@ -1135,6 +1158,7 @@
       "delete-post": () => api.reviewPost(id, "deleted")
     };
     if (!actions[action]) return;
+    if (action === "delete-post" && armForConfirm(target, "Delete", "Click again to delete")) return;
 
     target.disabled = true;
     try {
@@ -1332,9 +1356,12 @@
       }
       const item = state.demo.items.find((candidate) => candidate.id === data.itemId);
       if (!item || item.status !== "found") throw new Error("This item is no longer available to claim.");
+      // The answer the finder gave when posting the item, so the admin can compare.
+      const post = state.demo.posts.find((candidate) => candidate.itemId === item.id && candidate.expectedAnswer);
       const claim = {
-        id: `C-${String(100 + state.demo.claims.length + 1)}`,
+        id: nextDemoClaimId(),
         itemId: item.id,
+        expectedAnswer: post?.expectedAnswer || "",
         studentName: state.user?.name || "Student",
         studentId: state.user?.studentId || "",
         claimantEmail: state.user?.email || "",
@@ -1570,6 +1597,17 @@
       state.activityDemo = await response.json();
     }
     return state.activityDemo;
+  }
+
+  // Claims created in this session start at C-201 so they can never reuse an ID from the
+  // demo fixtures (C-0xx / C-1xx), even if those fixtures load after the claim is made.
+  function nextDemoClaimId() {
+    const numbers = [
+      ...state.demo.claims,
+      ...(state.adminDemo?.claims || []),
+      ...(state.activityDemo?.claims || [])
+    ].map((claim) => Number(String(claim.id).replace(/^C-/, ""))).filter(Number.isFinite);
+    return `C-${Math.max(200, ...numbers) + 1}`;
   }
 
   function nextDemoItemId() {

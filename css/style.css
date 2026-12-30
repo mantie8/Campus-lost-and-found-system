@@ -1477,6 +1477,45 @@ textarea:focus-visible {
   border-top: 0;
 }
 
+/* Post review cards: photo thumbnail beside the title */
+
+.post-ident {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.post-ident > div:last-child {
+  min-width: 0;
+}
+
+.post-thumb {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--visual-bg);
+  color: var(--visual-ink);
+  font-size: 10px;
+}
+
+.post-thumb img {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+}
+
+.post-thumb svg {
+  width: 20px;
+  height: 20px;
+}
+
 .item-action-danger {
   color: var(--lost-ink);
 }
