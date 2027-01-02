@@ -1,0 +1,53 @@
+{
+  "reports": [
+    {
+      "id": "0008",
+      "kind": "found",
+      "title": "Silver Casio watch",
+      "location": "Main Library, 2nd floor",
+      "status": "pending",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "0005",
+      "kind": "found",
+      "title": "Blue water bottle",
+      "location": "Science Lab 3",
+      "status": "live",
+      "date": "2026-10-31"
+    },
+    {
+      "id": "0004",
+      "kind": "found",
+      "title": "Canvas tote",
+      "location": "Arts Courtyard",
+      "status": "claimed",
+      "date": "2026-10-29",
+      "statusDate": "2026-11-01"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-104",
+      "itemId": "0002",
+      "title": "Black smartphone",
+      "status": "review",
+      "date": "2026-11-03"
+    },
+    {
+      "id": "C-099",
+      "itemId": "0001",
+      "title": "Midnight blue backpack",
+      "status": "pickup",
+      "date": "2026-11-02"
+    },
+    {
+      "id": "C-082",
+      "itemId": "0000",
+      "title": "Graphing calculator",
+      "status": "returned",
+      "date": "2026-10-21",
+      "statusDate": "2026-10-24"
+    }
+  ]
+}
